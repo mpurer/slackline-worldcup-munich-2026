@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slackline World Cup Munich 2026</title>
+  <meta name="description" content="Slackline World Cup Munich 2026 – Sunday, July 5 at Königsplatz. World's best trickline athletes compete for €3,500 in prize money." />
+  <link rel="icon" type="image/webp" href="Gibbon_Logo_yellow_slateblack.webp" />
+  <link rel="apple-touch-icon" href="Gibbon_Logo_yellow_slateblack.webp" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* ── Navbar ── */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    #navbar.scrolled .nav-link  { color: #1e293b; }
+    #navbar.scrolled .nav-link:hover { color: #5C7A00; }
+    #navbar.scrolled .nav-brand { color: #1e293b; }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background-image: linear-gradient(to bottom, rgba(10,18,35,0.50) 0%, rgba(10,18,35,0.70) 100%),
+                        url('Slackline_Worldcup_Munich_overview.webp');
+      background-size: cover;
+      background-position: center 30%;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      display: inline-block;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #E8FC66;
+      color: #2d3d00;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* ── Prize table ── */
+    .prize-table th, .prize-table td { padding: 0.75rem 1.25rem; text-align: center; }
+    .prize-table thead th { background: #1e293b; color: #E8FC66; font-weight: 700; }
+    .prize-table tbody tr:nth-child(odd)  { background: #f8fafc; }
+    .prize-table tbody tr:nth-child(even) { background: #f1f5f9; }
+    .prize-table tbody td { color: #1e293b; }
+
+    /* ── Form inputs ── */
+    .form-input {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 0.5rem;
+      padding: 0.65rem 1rem;
+      width: 100%;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: #B8CC00;
+      box-shadow: 0 0 0 3px rgba(184,204,0,0.18);
+    }
+    .form-input::placeholder { color: #94a3b8; }
+    select.form-input option { background: #fff; color: #0f172a; }
+
+    /* ── Scroll fade-in ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      max-height: 0; opacity: 0; overflow: hidden;
+    }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+
+    /* ── Card hover lift ── */
+    .card-lift { transition: transform 0.2s, box-shadow 0.2s; }
+    .card-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.09); }
+
+    /* ── Lime accent line ── */
+    .lime-bar { width: 3rem; height: 3px; background: #E8FC66; border-radius: 2px; }
+
+    /* ── Language switcher ── */
+    .lang-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .lang-btn.active {
+      background: #E8FC66;
+      color: #2d3d00;
+    }
+    .lang-btn:not(.active) {
+      color: inherit;
+      border-color: rgba(255,255,255,0.35);
+    }
+    #navbar.scrolled .lang-btn:not(.active) {
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 font-sans antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+
+      <!-- Brand -->
+      <a href="#hero" class="nav-brand flex items-center hover:opacity-80 transition-opacity">
+        <img src="Trickline_Worldcup_Munich_2026_logo.png" alt="Slackline World Cup Munich 2026" class="h-14 w-auto" />
+      </a>
+
+      <!-- Desktop links + lang switcher -->
+      <div class="hidden md:flex items-center gap-5 text-sm font-medium text-white">
+        <a href="#about"       class="nav-link hover:opacity-70 transition-opacity" data-i18n="nav_about">About</a>
+        <a href="#competition" class="nav-link hover:opacity-70 transition-opacity" data-i18n="nav_competition">Competition</a>
+        <a href="#prizes"      class="nav-link hover:opacity-70 transition-opacity" data-i18n="nav_prizes">Prizes</a>
+        <a href="#experience"  class="nav-link hover:opacity-70 transition-opacity" data-i18n="nav_experience">Experience</a>
+        <a href="#register"
+           class="bg-[#E8FC66] text-slate-900 font-bold px-4 py-2 rounded-full hover:bg-[#d4ea50] transition-colors"
+           data-i18n="nav_register">Register</a>
+        <!-- Language switcher -->
+        <div class="flex items-center gap-0.5 ml-1">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <span class="text-white/40 text-xs px-0.5">|</span>
+          <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+        </div>
+      </div>
+
+      <!-- Mobile burger -->
+      <button id="burger" class="md:hidden text-white hover:opacity-70 focus:outline-none" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="burger-open"  stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="burger-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-slate-100 px-4 py-2 shadow-lg">
+      <a href="#about"       class="block py-3 text-sm text-slate-700 hover:text-slate-900 border-b border-slate-100" onclick="closeMobile()" data-i18n="nav_about">About</a>
+      <a href="#competition" class="block py-3 text-sm text-slate-700 hover:text-slate-900 border-b border-slate-100" onclick="closeMobile()" data-i18n="nav_competition">Competition</a>
+      <a href="#prizes"      class="block py-3 text-sm text-slate-700 hover:text-slate-900 border-b border-slate-100" onclick="closeMobile()" data-i18n="nav_prizes">Prizes</a>
+      <a href="#experience"  class="block py-3 text-sm text-slate-700 hover:text-slate-900 border-b border-slate-100" onclick="closeMobile()" data-i18n="nav_experience">Experience</a>
+      <a href="#register"    class="block py-3 text-sm font-bold text-[#5C7A00] hover:text-[#3d5200] border-b border-slate-100" onclick="closeMobile()" data-i18n="nav_register_arrow">Register as Athlete →</a>
+      <!-- Mobile lang switcher -->
+      <div class="flex items-center gap-2 py-3">
+        <button class="lang-btn active border-slate-300 text-slate-700" id="btn-en-m" onclick="setLang('en')">EN</button>
+        <span class="text-slate-300 text-xs">|</span>
+        <button class="lang-btn border-slate-300 text-slate-700" id="btn-de-m" onclick="setLang('de')">DE</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section id="hero" class="hero-bg min-h-screen flex items-center justify-center text-center px-4">
+    <div class="max-w-3xl mx-auto pt-16">
+      <p class="text-[#E8FC66] text-xs font-bold tracking-[0.15em] uppercase mb-4" data-i18n="hero_date">Munich, Germany · Sunday, July 5, 2026</p>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4">
+        Slackline<br />
+        <span class="text-[#E8FC66]">World Cup</span><br />
+        Munich 2026
+      </h1>
+      <p class="text-slate-200 text-lg sm:text-xl max-w-xl mx-auto mb-3" data-i18n-html="hero_sub">
+        The world's best trickline athletes at <strong class="text-white">Königsplatz</strong> — part of the Munich Sports Festival.
+      </p>
+      <p class="text-slate-300 text-sm mb-8" data-i18n="hero_time">Starting 9:30 AM · Athletes on-site by 8:30 AM</p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="#register"
+           class="inline-block bg-[#E8FC66] text-slate-900 font-bold text-base px-8 py-3 rounded-full hover:bg-[#d4ea50] transition-colors shadow-lg"
+           data-i18n="hero_cta_register">Register as Athlete</a>
+        <a href="#about"
+           class="inline-block bg-white/10 border border-white/25 text-white font-semibold text-base px-8 py-3 rounded-full hover:bg-white/20 transition-colors backdrop-blur"
+           data-i18n="hero_cta_learn">Learn More</a>
+      </div>
+
+      <div class="mt-16 flex justify-center animate-bounce">
+        <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════ -->
+  <section id="about" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="fade-in mb-8">
+        <span class="section-label" data-i18n="about_label">About the Event</span>
+        <div class="lime-bar mt-4 mb-5"></div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="about_heading">What is the Slackline World Cup?</h2>
+      </div>
+
+      <div class="fade-in text-slate-600 text-lg leading-relaxed space-y-4 mb-10">
+        <p data-i18n-html="about_p1">
+          The Slackline World Cup Munich 2026 brings the world's best trickline athletes to Munich
+          and offers a spectacular experience for both participants and spectators. Tricklining is the
+          most dynamic and exciting discipline of slacklining, where breathtaking tricks and combinations
+          are performed on a 5 cm-wide slackline. From flips to spins to triple somersaults — this event
+          promises pure adrenaline!
+        </p>
+        <p data-i18n-html="about_p2">
+          In addition to the top-level competition, the event is the perfect opportunity for the community
+          to connect, learn from the pros, and try out slacklining for themselves. Workshops, interactive
+          experience areas, and a first-class supporting program make the World Cup an event for the
+          whole family.
+        </p>
+        <p data-i18n-html="about_p3">
+          The event takes place at <strong class="text-slate-900">Königsplatz</strong> in Munich as part of the
+          <a href="https://www.sportfestival.de/" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">Munich Sports Festival</a>.
+        </p>
+      </div>
+
+      <!-- YouTube thumbnail -->
+      <a href="https://www.youtube.com/watch?v=dUcmKBRScsc&t=10s" target="_blank" rel="noopener"
+         class="fade-in group relative block w-full rounded-2xl overflow-hidden shadow-xl border border-slate-100"
+         aria-label="Watch Slackline World Cup highlight video on YouTube"
+         style="padding-bottom: 56.25%;">
+        <img src="https://img.youtube.com/vi/dUcmKBRScsc/maxresdefault.jpg"
+             alt="Slackline World Cup highlight video"
+             class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+          <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="absolute bottom-3 right-3 bg-black/60 text-white text-xs font-medium px-2 py-1 rounded" data-i18n="video_watch">Watch on YouTube</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       COMPETITION FORMAT
+  ════════════════════════════════════════════ -->
+  <section id="competition" class="py-20 px-4 bg-slate-50">
+    <div class="max-w-4xl mx-auto">
+      <div class="fade-in mb-8">
+        <span class="section-label" data-i18n="comp_label">Competition</span>
+        <div class="lime-bar mt-4 mb-5"></div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="comp_heading">How Does It Work?</h2>
+      </div>
+
+      <div class="fade-in text-slate-600 text-lg leading-relaxed mb-10">
+        <p data-i18n-html="comp_jury">
+          An international jury from
+          <a href="https://www.slackline-tjs.com/rules" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">TJS (Trickline Judging System)</a>
+          is invited for judging the contest under
+          <a href="https://www.slacklineinternational.org/" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">ISA</a> standards.
+        </p>
+      </div>
+
+      <div class="fade-in grid sm:grid-cols-2 gap-4">
+        <div class="card-lift bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="inline-block bg-[#E8FC66] text-[#2d3d00] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3" data-i18n="comp_morning">Morning</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="comp_qual_title">Qualification Rounds</h3>
+          <p class="text-slate-500 text-sm" data-i18n="comp_qual_desc">All athletes compete to determine rankings and advance to the knockout stage.</p>
+        </div>
+        <div class="card-lift bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="inline-block bg-[#E8FC66] text-[#2d3d00] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3" data-i18n="comp_afternoon">Afternoon</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="comp_final_title">Knockout Rounds &amp; Grand Finale</h3>
+          <p class="text-slate-500 text-sm" data-i18n="comp_final_desc">Athletes compete one-on-one in front of the crowd, building up to the grand finale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PRIZE MONEY
+  ════════════════════════════════════════════ -->
+  <section id="prizes" class="py-20 px-4 bg-white">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="fade-in mb-10">
+        <span class="section-label" data-i18n="prizes_label">Prize Money</span>
+        <div class="lime-bar mt-4 mb-5 mx-auto"></div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-2" data-i18n="prizes_heading">€3,500 Total Prize Pool</h2>
+        <p class="text-slate-500" data-i18n="prizes_sub">Compete for prize money in both the Men's and Women's categories.</p>
+      </div>
+
+      <div class="fade-in overflow-x-auto rounded-2xl shadow-md border border-slate-200">
+        <table class="prize-table w-full text-sm border-collapse">
+          <thead>
+            <tr>
+              <th class="text-left" data-i18n="prizes_col_cat">Category</th>
+              <th>🥇 <span data-i18n="prizes_col_1st">1st Place</span></th>
+              <th>🥈 <span data-i18n="prizes_col_2nd">2nd Place</span></th>
+              <th>🥉 <span data-i18n="prizes_col_3rd">3rd Place</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left font-semibold" data-i18n="prizes_men">Trickline Men</td>
+              <td class="font-bold text-[#5C7A00]">€1,000</td>
+              <td class="font-semibold">€500</td>
+              <td class="font-semibold">€250</td>
+            </tr>
+            <tr>
+              <td class="text-left font-semibold" data-i18n="prizes_women">Trickline Women</td>
+              <td class="font-bold text-[#5C7A00]">€1,000</td>
+              <td class="font-semibold">€500</td>
+              <td class="font-semibold">€250</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       EXPERIENCE WORLD
+  ════════════════════════════════════════════ -->
+  <section id="experience" class="py-20 px-4 bg-slate-50">
+    <div class="max-w-4xl mx-auto">
+      <div class="fade-in mb-8">
+        <span class="section-label" data-i18n="exp_label">For Everyone</span>
+        <div class="lime-bar mt-4 mb-5"></div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="exp_heading">Gibbon Slackline Experience World</h2>
+      </div>
+
+      <div class="fade-in text-slate-600 text-lg leading-relaxed mb-10">
+        <p data-i18n="exp_intro">We give everyone the opportunity to try slacklining. No prior knowledge is required — the workshops are designed to introduce you to the topic.</p>
+      </div>
+
+      <div class="fade-in grid sm:grid-cols-3 gap-4">
+        <div class="card-lift bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="text-3xl mb-3">🏃</div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2" data-i18n="exp_beginner_title">Beginner Workshop</h3>
+          <p class="text-slate-500 text-sm" data-i18n="exp_beginner_desc">Learn the methodically correct approach to mastering balance on a slackline. Perfect for first-timers.</p>
+        </div>
+        <div class="card-lift bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="text-3xl mb-3">💪</div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2" data-i18n="exp_back_title">Back Training</h3>
+          <p class="text-slate-500 text-sm" data-i18n-html="exp_back_desc">Slacklining, especially with the <a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="text-[#5C7A00] font-medium hover:underline">SLACKBOARD</a>, offers the opportunity to alleviate or even correct typical sitting discomfort in the lumbar and cervical spine areas.</p>
+        </div>
+        <div class="card-lift bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="text-3xl mb-3">🤸</div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2" data-i18n-html="exp_trick_title"><a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="hover:text-[#5C7A00] transition-colors">SLACKBOARD</a> Trick Workshop</h3>
+          <p class="text-slate-500 text-sm" data-i18n-html="exp_trick_desc">Learn tricks on the <a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="text-[#5C7A00] font-medium hover:underline">SLACKBOARD</a> and discover the possibilities of playing with balance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       REGISTRATION FORM
+  ════════════════════════════════════════════ -->
+  <section id="register" class="py-20 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <div class="fade-in text-center mb-10">
+        <span class="section-label" data-i18n="form_label">Athlete Registration</span>
+        <div class="lime-bar mt-4 mb-5 mx-auto"></div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-3" data-i18n="form_heading">Register for the Trickline World Cup</h2>
+        <p class="text-slate-500" data-i18n="form_sub">Fill out the form below and we'll be in touch with confirmation details.</p>
+      </div>
+
+      <form class="fade-in bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-5" id="registrationForm" novalidate>
+        <!-- Web3Forms -->
+        <input type="hidden" name="access_key" value="90bc5341-64c9-4b10-a7b7-1e3ec493b310" />
+        <input type="hidden" name="subject" value="New Athlete Registration – Slackline World Cup Munich 2026" />
+        <input type="hidden" name="from_name" value="Slackline WC Munich 2026" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <!-- Name -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="first_name" data-i18n="form_firstname">First Name *</label>
+            <input type="text" id="first_name" name="first_name" required class="form-input" data-i18n-placeholder="ph_firstname" placeholder="Jane" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="last_name" data-i18n="form_lastname">Last Name *</label>
+            <input type="text" id="last_name" name="last_name" required class="form-input" data-i18n-placeholder="ph_lastname" placeholder="Doe" />
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="email" data-i18n="form_email">Email *</label>
+            <input type="email" id="email" name="email" required class="form-input" placeholder="jane@example.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="phone" data-i18n="form_phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required class="form-input" placeholder="+49 123 456789" />
+          </div>
+        </div>
+
+        <!-- DOB -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="dob" data-i18n="form_dob">Date of Birth *</label>
+          <input type="date" id="dob" name="date_of_birth" required class="form-input" />
+        </div>
+
+        <!-- Address -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="street" data-i18n="form_street">Street Address *</label>
+          <input type="text" id="street" name="street_address" required class="form-input" data-i18n-placeholder="ph_street" placeholder="Musterstraße 12" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="city" data-i18n="form_city">City *</label>
+            <input type="text" id="city" name="city" required class="form-input" data-i18n-placeholder="ph_city" placeholder="Munich" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="country" data-i18n="form_country">Country *</label>
+            <input type="text" id="country" name="country" required class="form-input" data-i18n-placeholder="ph_country" placeholder="Germany" />
+          </div>
+        </div>
+
+        <!-- Competition -->
+        <div>
+          <p class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_comp_title">Competition Confirmation *</p>
+          <p class="text-slate-400 text-xs mb-3" data-i18n="form_comp_sub">Please select the competition you are signing up for.</p>
+          <div class="space-y-2">
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="radio" name="competition" value="Trickline World Cup Women" required class="w-4 h-4 cursor-pointer" style="accent-color:#B8CC00" />
+              <span class="text-slate-700 text-sm group-hover:text-slate-900 transition-colors" data-i18n="form_comp_women">Trickline World Cup Women</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="radio" name="competition" value="Trickline World Cup Men" class="w-4 h-4 cursor-pointer" style="accent-color:#B8CC00" />
+              <span class="text-slate-700 text-sm group-hover:text-slate-900 transition-colors" data-i18n="form_comp_men">Trickline World Cup Men</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Shuttle -->
+        <div>
+          <p class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_shuttle_title">Stuttgart Shuttle Bus</p>
+          <p class="text-slate-400 text-xs mb-3" data-i18n="form_shuttle_desc">I come from Stuttgart and would like to reserve a spot in the shuttle bus that leaves Stuttgart early in the morning and returns on the same day.</p>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input type="radio" name="shuttle" value="Yes" id="shuttle_yes" class="w-4 h-4 cursor-pointer" style="accent-color:#B8CC00" />
+              <span class="text-slate-700 text-sm group-hover:text-slate-900 transition-colors" data-i18n="form_yes">Yes</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input type="radio" name="shuttle" value="No" id="shuttle_no" class="w-4 h-4 cursor-pointer" style="accent-color:#B8CC00" />
+              <span class="text-slate-700 text-sm group-hover:text-slate-900 transition-colors" data-i18n="form_no">No</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Conditional shuttle count -->
+        <div id="shuttle_count_wrap" class="hidden">
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="shuttle_count" data-i18n="form_shuttle_count">If yes, how many people are coming with you?</label>
+          <select id="shuttle_count" name="shuttle_group_size" class="form-input">
+            <option value="" disabled selected data-i18n="form_select">Please select</option>
+            <option value="1" data-i18n="form_shuttle_1">1 person (just me)</option>
+            <option value="2" data-i18n="form_shuttle_2">2 persons</option>
+            <option value="3" data-i18n="form_shuttle_3">3 persons</option>
+            <option value="4" data-i18n="form_shuttle_4">4 persons</option>
+            <option value="5" data-i18n="form_shuttle_5">5 persons</option>
+          </select>
+        </div>
+
+        <!-- Disclaimer & Consent -->
+        <div class="space-y-4 pt-2 border-t border-slate-200">
+          <p class="text-sm font-bold text-slate-800 pt-2" data-i18n="form_disclaimer_heading">Disclaimer &amp; Consent</p>
+
+          <label class="flex gap-3 cursor-pointer">
+            <input type="checkbox" name="disclaimer_liability" id="disclaimer_liability" required class="mt-0.5 w-4 h-4 shrink-0 cursor-pointer" style="accent-color:#B8CC00" />
+            <span class="text-slate-500 text-xs leading-relaxed">
+              <strong class="text-slate-700" data-i18n="form_disclaimer_title">Liability Disclaimer *</strong><br />
+              <span data-i18n="form_disclaimer_text">I hereby accept that I am trying out GIBBON products at my own risk. I understand that this activity involves potential risks, including the possibility of injury. I take full responsibility for my actions and any risks associated with the use of GIBBON products. I also acknowledge that GIBBON provides the best possible conditions to ensure a safe and supportive environment for all participants.</span>
+            </span>
+          </label>
+
+          <label class="flex gap-3 cursor-pointer">
+            <input type="checkbox" name="consent_marketing" id="consent_marketing" required class="mt-0.5 w-4 h-4 shrink-0 cursor-pointer" style="accent-color:#B8CC00" />
+            <span class="text-slate-500 text-xs leading-relaxed">
+              <strong class="text-slate-700" data-i18n="form_marketing_title">Marketing Communications *</strong><br />
+              <span data-i18n="form_marketing_text">Gibbon / ID Sports is committed to protecting and respecting your privacy, and we'll only use your personal information to administer your account and to provide the products and services you requested. I agree to receive other communications from Gibbon / ID Sports.</span>
+            </span>
+          </label>
+
+          <label class="flex gap-3 cursor-pointer">
+            <input type="checkbox" name="consent_data" id="consent_data" required class="mt-0.5 w-4 h-4 shrink-0 cursor-pointer" style="accent-color:#B8CC00" />
+            <span class="text-slate-500 text-xs leading-relaxed">
+              <strong class="text-slate-700" data-i18n="form_data_title">Data Processing *</strong><br />
+              <span data-i18n="form_data_text">In order to provide you the content requested, we need to store and process your personal data. I agree to allow Gibbon / ID Sports to store and process my personal data. You can unsubscribe from communications at any time. For more information, please review our Privacy Policy.</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="form-status" class="hidden text-sm font-medium py-3 px-4 rounded-lg"></div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-[#E8FC66] text-slate-900 font-bold text-base py-3.5 rounded-full hover:bg-[#d4ea50] transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          data-i18n="form_submit">Submit Registration</button>
+
+        <p class="text-slate-400 text-xs text-center" data-i18n="form_footnote">Fields marked * are required. Your data is handled in accordance with applicable privacy regulations.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PARTNERS
+  ════════════════════════════════════════════ -->
+  <section class="py-16 px-4 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="section-label" data-i18n="partners_label">Partners &amp; Sponsors</span>
+      <div class="lime-bar mt-4 mb-10 mx-auto"></div>
+      <div class="flex flex-wrap items-center justify-center gap-12">
+        <a href="https://www.gibbon-slacklines.com" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity">
+          <img src="Gibbon_Logo_yellow_slateblack.webp" alt="Gibbon Slacklines" class="h-24 w-auto" />
+        </a>
+        <a href="https://slacksensation.com/" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity">
+          <img src="SLACK_SENSATTION-02.webp" alt="Slack Sensation" class="h-24 w-auto object-contain" />
+        </a>
+        <a href="https://www.sportfestival.de/" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity">
+          <img src="images.png" alt="Munich Sports Festival" class="h-24 w-auto object-contain" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="py-10 px-4 bg-slate-900 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-sm mb-6">
+        <div>
+          <span class="font-semibold text-white">Slackline World Cup Munich 2026</span><br />
+          <span data-i18n="footer_date">Sunday, July 5 · Königsplatz, Munich</span>
+        </div>
+        <div class="text-xs text-slate-500">© 2026 Slackline World Cup Munich</div>
+      </div>
+      <div class="border-t border-slate-800 pt-5 text-center">
+        <p class="text-slate-500 text-xs">
+          <span data-i18n="footer_press">Press &amp; Media Contact:</span>
+          <a href="https://moritzpurer.com" target="_blank" rel="noopener" class="text-slate-400 hover:text-[#E8FC66] transition-colors underline underline-offset-2">Moritz Purer</a>
+          &amp;
+          <a href="https://www.instagram.com/filipoleksik_slackline/" target="_blank" rel="noopener" class="text-slate-400 hover:text-[#E8FC66] transition-colors underline underline-offset-2">Filip Oleksik</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════ -->
+  <script>
+  // ─────────────────────────────────────────────
+  // TRANSLATIONS
+  // ─────────────────────────────────────────────
+  const T = {
+    en: {
+      // Navbar
+      nav_about:        'About',
+      nav_competition:  'Competition',
+      nav_prizes:       'Prizes',
+      nav_experience:   'Experience',
+      nav_register:     'Register',
+      nav_register_arrow: 'Register as Athlete →',
+      // Hero
+      hero_date:   'Munich, Germany · Sunday, July 5, 2026',
+      hero_sub:    'The world\'s best trickline athletes at <strong class="text-white">Königsplatz</strong> — part of the Munich Sports Festival.',
+      hero_time:   'Starting 9:30 AM · Athletes on-site by 8:30 AM',
+      hero_cta_register: 'Register as Athlete',
+      hero_cta_learn:    'Learn More',
+      // About
+      about_label:   'About the Event',
+      about_heading: 'What is the Slackline World Cup?',
+      about_p1: 'The Slackline World Cup Munich 2026 brings the world\'s best trickline athletes to Munich and offers a spectacular experience for both participants and spectators. Tricklining is the most dynamic and exciting discipline of slacklining, where breathtaking tricks and combinations are performed on a 5 cm-wide slackline. From flips to spins to triple somersaults — this event promises pure adrenaline!',
+      about_p2: 'In addition to the top-level competition, the event is the perfect opportunity for the community to connect, learn from the pros, and try out slacklining for themselves. Workshops, interactive experience areas, and a first-class supporting program make the World Cup an event for the whole family.',
+      about_p3: 'The event takes place at <strong class="text-slate-900">Königsplatz</strong> in Munich as part of the <a href="https://www.sportfestival.de/" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">Munich Sports Festival</a>.',
+      video_watch: 'Watch on YouTube',
+      // Competition
+      comp_label:      'Competition',
+      comp_heading:    'How Does It Work?',
+      comp_jury:       'An international jury from <a href="https://www.slackline-tjs.com/rules" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">TJS (Trickline Judging System)</a> is invited for judging the contest under <a href="https://www.slacklineinternational.org/" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">ISA</a> standards.',
+      comp_morning:    'Morning',
+      comp_qual_title: 'Qualification Rounds',
+      comp_qual_desc:  'All athletes compete to determine rankings and advance to the knockout stage.',
+      comp_afternoon:  'Afternoon',
+      comp_final_title:'Knockout Rounds & Grand Finale',
+      comp_final_desc: 'Athletes compete one-on-one in front of the crowd, building up to the grand finale.',
+      // Prizes
+      prizes_label:   'Prize Money',
+      prizes_heading: '€3,500 Total Prize Pool',
+      prizes_sub:     'Compete for prize money in both the Men\'s and Women\'s categories.',
+      prizes_col_cat: 'Category',
+      prizes_col_1st: '1st Place',
+      prizes_col_2nd: '2nd Place',
+      prizes_col_3rd: '3rd Place',
+      prizes_men:     'Trickline Men',
+      prizes_women:   'Trickline Women',
+      // Experience
+      exp_label:   'For Everyone',
+      exp_heading: 'Gibbon Slackline Experience World',
+      exp_intro:   'We give everyone the opportunity to try slacklining. No prior knowledge is required — the workshops are designed to introduce you to the topic.',
+      exp_beginner_title: 'Beginner Workshop',
+      exp_beginner_desc:  'Learn the methodically correct approach to mastering balance on a slackline. Perfect for first-timers.',
+      exp_back_title: 'Back Training',
+      exp_back_desc:  'Slacklining, especially with the <a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="text-[#5C7A00] font-medium hover:underline">SLACKBOARD</a>, offers the opportunity to alleviate or even correct typical sitting discomfort in the lumbar and cervical spine areas.',
+      exp_trick_title: '<a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="hover:text-[#5C7A00] transition-colors">SLACKBOARD</a> Trick Workshop',
+      exp_trick_desc:  'Learn tricks on the <a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="text-[#5C7A00] font-medium hover:underline">SLACKBOARD</a> and discover the possibilities of playing with balance.',
+      // Form
+      form_label:    'Athlete Registration',
+      form_heading:  'Register for the Trickline World Cup',
+      form_sub:      'Fill out the form below and we\'ll be in touch with confirmation details.',
+      form_firstname: 'First Name *',
+      form_lastname:  'Last Name *',
+      form_email:     'Email *',
+      form_phone:     'Phone Number *',
+      form_dob:       'Date of Birth *',
+      form_street:    'Street Address *',
+      form_city:      'City *',
+      form_country:   'Country *',
+      ph_firstname: 'Jane',
+      ph_lastname:  'Doe',
+      ph_street:    'Musterstraße 12',
+      ph_city:      'Munich',
+      ph_country:   'Germany',
+      form_comp_title: 'Competition Confirmation *',
+      form_comp_sub:   'Please select the competition you are signing up for.',
+      form_comp_women: 'Trickline World Cup Women',
+      form_comp_men:   'Trickline World Cup Men',
+      form_shuttle_title: 'Stuttgart Shuttle Bus',
+      form_shuttle_desc:  'I come from Stuttgart and would like to reserve a spot in the shuttle bus that leaves Stuttgart early in the morning and returns on the same day.',
+      form_yes: 'Yes',
+      form_no:  'No',
+      form_shuttle_count: 'If yes, how many people are coming with you?',
+      form_select:    'Please select',
+      form_shuttle_1: '1 person (just me)',
+      form_shuttle_2: '2 persons',
+      form_shuttle_3: '3 persons',
+      form_shuttle_4: '4 persons',
+      form_shuttle_5: '5 persons',
+      form_disclaimer_heading: 'Disclaimer & Consent',
+      form_disclaimer_title: 'Liability Disclaimer *',
+      form_disclaimer_text:  'I hereby accept that I am trying out GIBBON products at my own risk. I understand that this activity involves potential risks, including the possibility of injury. I take full responsibility for my actions and any risks associated with the use of GIBBON products. I also acknowledge that GIBBON provides the best possible conditions to ensure a safe and supportive environment for all participants.',
+      form_marketing_title: 'Marketing Communications *',
+      form_marketing_text:  'Gibbon / ID Sports is committed to protecting and respecting your privacy, and we\'ll only use your personal information to administer your account and to provide the products and services you requested. I agree to receive other communications from Gibbon / ID Sports.',
+      form_data_title: 'Data Processing *',
+      form_data_text:  'In order to provide you the content requested, we need to store and process your personal data. I agree to allow Gibbon / ID Sports to store and process my personal data. You can unsubscribe from communications at any time. For more information, please review our Privacy Policy.',
+      form_submit:   'Submit Registration',
+      form_footnote: 'Fields marked * are required. Your data is handled in accordance with applicable privacy regulations.',
+      // Form status
+      status_sending: 'Sending your registration…',
+      status_success: '✓ Registration received! We\'ll be in touch with confirmation details soon.',
+      status_error:   '✗ Something went wrong. Please try again or contact us directly.',
+      // Partners
+      partners_label: 'Partners & Sponsors',
+      // Footer
+      footer_date:  'Sunday, July 5 · Königsplatz, Munich',
+      footer_press: 'Press & Media Contact:',
+    },
+
+    de: {
+      // Navbar
+      nav_about:        'Über uns',
+      nav_competition:  'Wettbewerb',
+      nav_prizes:       'Preisgelder',
+      nav_experience:   'Erlebniswelt',
+      nav_register:     'Anmelden',
+      nav_register_arrow: 'Als Athlet anmelden →',
+      // Hero
+      hero_date:   'München, Deutschland · Sonntag, 5. Juli 2026',
+      hero_sub:    'Die weltbesten Trickline-Athleten am <strong class="text-white">Königsplatz</strong> – Teil des Münchner Sportfestivals.',
+      hero_time:   'Beginn 9:30 Uhr · Athleten bitte bis 8:30 Uhr vor Ort',
+      hero_cta_register: 'Als Athlet anmelden',
+      hero_cta_learn:    'Mehr erfahren',
+      // About
+      about_label:   'Über die Veranstaltung',
+      about_heading: 'Was ist der Slackline World Cup?',
+      about_p1: 'Der Slackline World Cup München 2026 bringt die weltbesten Trickline-Athleten nach München und bietet sowohl Teilnehmern als auch Zuschauern ein spektakuläres Erlebnis. Tricklining ist die dynamischste und aufregendste Disziplin des Slacklining, bei der atemberaubende Tricks und Kombinationen auf einer 5 cm breiten Slackline ausgeführt werden. Von Flips über Spins bis hin zu dreifachen Saltos – dieses Event verspricht Adrenalin pur!',
+      about_p2: 'Neben dem Contest ist das Event die perfekte Gelegenheit für die Community, sich zu vernetzen, von den Profis zu lernen und selbst das Slacklinen auszuprobieren. Workshops, interaktive Erlebnisbereiche und ein erstklassiges Rahmenprogramm machen den World Cup zu einem Event für die ganze Familie.',
+      about_p3: 'Das Event findet am <strong class="text-slate-900">Königsplatz</strong> in München statt, im Rahmen des <a href="https://www.sportfestival.de/" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">Münchner Sportfestivals</a>.',
+      video_watch: 'Auf YouTube ansehen',
+      // Competition
+      comp_label:      'Wettbewerb',
+      comp_heading:    'Wie funktioniert es?',
+      comp_jury:       'Eine internationale Jury vom <a href="https://www.slackline-tjs.com/rules" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">TJS (Trickline Judging System)</a> wird eingeladen, den Wettkampf nach <a href="https://www.slacklineinternational.org/" target="_blank" rel="noopener" class="text-[#5C7A00] font-semibold hover:underline">ISA</a>-Standards zu bewerten.',
+      comp_morning:    'Vormittags',
+      comp_qual_title: 'Qualifikationsrunden',
+      comp_qual_desc:  'Alle Athleten treten an, um die Platzierungen zu ermitteln und in die K.O.-Runde einzuziehen.',
+      comp_afternoon:  'Nachmittags',
+      comp_final_title:'K.O.-Runden & Großes Finale',
+      comp_final_desc: 'Die Athleten treten im Duell gegeneinander an – vor dem begeisterten Publikum, bis hin zum großen Finale.',
+      // Prizes
+      prizes_label:   'Preisgelder',
+      prizes_heading: '€3.500 Gesamtpreisgeld',
+      prizes_sub:     'Kämpfe um Preisgelder in der Herren- und Damenkategorie.',
+      prizes_col_cat: 'Kategorie',
+      prizes_col_1st: '1. Platz',
+      prizes_col_2nd: '2. Platz',
+      prizes_col_3rd: '3. Platz',
+      prizes_men:     'Trickline Herren',
+      prizes_women:   'Trickline Damen',
+      // Experience
+      exp_label:   'Für alle',
+      exp_heading: 'Gibbon Slackline Erlebniswelt',
+      exp_intro:   'Wir geben jedem die Möglichkeit, Slacklining auszuprobieren. Vorkenntnisse sind nicht erforderlich – die Workshops sind darauf ausgelegt, eine Einführung in das Thema zu bieten.',
+      exp_beginner_title: 'Einsteiger-Workshop',
+      exp_beginner_desc:  'Lerne den methodisch richtigen Ansatz, um die Balance auf einer Slackline zu meistern. Perfekt für Ersteinsteiger.',
+      exp_back_title: 'Rückentraining',
+      exp_back_desc:  'Slacklining, besonders mit dem <a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="text-[#5C7A00] font-medium hover:underline">SLACKBOARD</a>, bietet die Möglichkeit, typische Sitzbeschwerden im Lenden- und Halswirbelsäulenbereich zu lindern oder sogar zu beheben.',
+      exp_trick_title: '<a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="hover:text-[#5C7A00] transition-colors">SLACKBOARD</a> Trick-Workshop',
+      exp_trick_desc:  'Lerne Tricks auf dem <a href="https://www.gibbon-slacklines.com/collections/slackboard-set" target="_blank" rel="noopener" class="text-[#5C7A00] font-medium hover:underline">SLACKBOARD</a> und entdecke die Möglichkeiten die das Slacklinen bietet.',
+      // Form
+      form_label:    'Athleten-Anmeldung',
+      form_heading:  'Für den Trickline World Cup anmelden',
+      form_sub:      'Fülle das Formular aus und wir melden uns mit den Bestätigungsdetails bei dir.',
+      form_firstname: 'Vorname *',
+      form_lastname:  'Nachname *',
+      form_email:     'E-Mail *',
+      form_phone:     'Telefonnummer *',
+      form_dob:       'Geburtsdatum *',
+      form_street:    'Straße & Hausnummer *',
+      form_city:      'Stadt *',
+      form_country:   'Land *',
+      ph_firstname: 'Jana',
+      ph_lastname:  'Muster',
+      ph_street:    'Musterstraße 12',
+      ph_city:      'München',
+      ph_country:   'Deutschland',
+      form_comp_title: 'Wettbewerbsbestätigung *',
+      form_comp_sub:   'Bitte wähle den Wettbewerb, für den du dich anmeldest.',
+      form_comp_women: 'Trickline World Cup Women',
+      form_comp_men:   'Trickline World Cup Men',
+      form_shuttle_title: 'Stuttgart Shuttlebus',
+      form_shuttle_desc:  'Ich komme aus Stuttgart und möchte einen Platz im Shuttlebus reservieren, der früh morgens in Stuttgart abfährt und noch am selben Tag zurückfährt.',
+      form_yes: 'Ja',
+      form_no:  'Nein',
+      form_shuttle_count: 'Wenn ja, wie viele Personen kommen mit?',
+      form_select:    'Bitte auswählen',
+      form_shuttle_1: '1 Person (nur ich)',
+      form_shuttle_2: '2 Personen',
+      form_shuttle_3: '3 Personen',
+      form_shuttle_4: '4 Personen',
+      form_shuttle_5: '5 Personen',
+      form_disclaimer_heading: 'Haftungsausschluss & Einwilligung',
+      form_disclaimer_title: 'Haftungsausschluss *',
+      form_disclaimer_text:  'Ich akzeptiere hiermit, dass ich GIBBON-Produkte auf eigenes Risiko ausprobiere. Ich verstehe, dass diese Aktivität potenzielle Risiken birgt, einschließlich der Möglichkeit einer Verletzung. Ich übernehme die volle Verantwortung für mein Handeln und alle Risiken im Zusammenhang mit der Nutzung von GIBBON-Produkten. Ich bestätige außerdem, dass GIBBON die bestmöglichen Bedingungen schafft, um eine sichere und unterstützende Umgebung für alle Teilnehmer zu gewährleisten.',
+      form_marketing_title: 'Marketing-Kommunikation *',
+      form_marketing_text:  'Gibbon / ID Sports verpflichtet sich, deine Privatsphäre zu schützen und deine personenbezogenen Daten nur zur Verwaltung deines Kontos und zur Bereitstellung der von dir angeforderten Produkte und Dienstleistungen zu verwenden. Ich erkläre mich bereit, weitere Mitteilungen von Gibbon / ID Sports zu erhalten.',
+      form_data_title: 'Datenverarbeitung *',
+      form_data_text:  'Um dir die angeforderten Inhalte bereitzustellen, müssen wir deine personenbezogenen Daten speichern und verarbeiten. Ich erkläre mich damit einverstanden, dass Gibbon / ID Sports meine personenbezogenen Daten speichert und verarbeitet. Du kannst dich jederzeit abmelden. Weitere Informationen findest du in unserer Datenschutzerklärung.',
+      form_submit:   'Anmeldung absenden',
+      form_footnote: 'Mit * markierte Felder sind Pflichtfelder. Deine Daten werden gemäß den geltenden Datenschutzbestimmungen verarbeitet.',
+      // Form status
+      status_sending: 'Anmeldung wird gesendet…',
+      status_success: '✓ Anmeldung erhalten! Wir melden uns in Kürze mit den Bestätigungsdetails.',
+      status_error:   '✗ Etwas ist schiefgelaufen. Bitte versuche es erneut oder kontaktiere uns direkt.',
+      // Partners
+      partners_label: 'Partner & Sponsoren',
+      // Footer
+      footer_date:  'Sonntag, 5. Juli · Königsplatz, München',
+      footer_press: 'Presse & Medien:',
+    }
+  };
+
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = T[lang];
+
+    // Update html lang attribute
+    document.documentElement.lang = lang;
+
+    // Text content
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // HTML content (for elements with links/markup)
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    // Placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] !== undefined) el.placeholder = t[key];
+    });
+
+    // Language switcher active state — desktop
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+    // mobile
+    document.getElementById('btn-en-m').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-de-m').classList.toggle('active', lang === 'de');
+  }
+
+  // ─────────────────────────────────────────────
+  // NAVBAR SCROLL
+  // ─────────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─────────────────────────────────────────────
+  // MOBILE MENU
+  // ─────────────────────────────────────────────
+  const burger      = document.getElementById('burger');
+  const mobileMenu  = document.getElementById('mobile-menu');
+  const burgerOpen  = document.getElementById('burger-open');
+  const burgerClose = document.getElementById('burger-close');
+
+  burger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    burgerOpen.classList.toggle('hidden', isOpen);
+    burgerClose.classList.toggle('hidden', !isOpen);
+    burger.classList.toggle('text-white', !isOpen);
+    burger.classList.toggle('text-slate-800', isOpen);
+  });
+
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    burgerOpen.classList.remove('hidden');
+    burgerClose.classList.add('hidden');
+    burger.classList.add('text-white');
+    burger.classList.remove('text-slate-800');
+  }
+
+  // ─────────────────────────────────────────────
+  // SCROLL FADE-IN
+  // ─────────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ─────────────────────────────────────────────
+  // SHUTTLE CONDITIONAL
+  // ─────────────────────────────────────────────
+  const shuttleYes       = document.getElementById('shuttle_yes');
+  const shuttleNo        = document.getElementById('shuttle_no');
+  const shuttleCountWrap = document.getElementById('shuttle_count_wrap');
+  const shuttleCount     = document.getElementById('shuttle_count');
+
+  function updateShuttle() {
+    const show = shuttleYes.checked;
+    shuttleCountWrap.classList.toggle('hidden', !show);
+    shuttleCount.required = show;
+  }
+  shuttleYes.addEventListener('change', updateShuttle);
+  shuttleNo.addEventListener('change', updateShuttle);
+
+  // ─────────────────────────────────────────────
+  // WEB3FORMS SUBMISSION
+  // ─────────────────────────────────────────────
+  const form      = document.getElementById('registrationForm');
+  const status    = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    const t = T[currentLang];
+    submitBtn.disabled = true;
+    submitBtn.textContent = t.status_sending;
+    status.className = 'text-sm font-medium py-3 px-4 rounded-lg bg-slate-200 text-slate-600';
+    status.textContent = t.status_sending;
+    status.classList.remove('hidden');
+
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data.disclaimer_liability = document.getElementById('disclaimer_liability').checked ? 'Accepted' : 'Not accepted';
+      data.consent_marketing    = document.getElementById('consent_marketing').checked    ? 'Accepted' : 'Not accepted';
+      data.consent_data         = document.getElementById('consent_data').checked         ? 'Accepted' : 'Not accepted';
+
+      const res  = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+
+      if (res.ok && json.success) {
+        status.className = 'text-sm font-medium py-3 px-4 rounded-lg bg-green-50 text-green-700 border border-green-200';
+        status.textContent = t.status_success;
+        form.reset();
+        shuttleCountWrap.classList.add('hidden');
+        shuttleCount.required = false;
+        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        throw new Error(json.message || 'error');
+      }
+    } catch {
+      status.className = 'text-sm font-medium py-3 px-4 rounded-lg bg-red-50 text-red-700 border border-red-200';
+      status.textContent = t.status_error;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = T[currentLang].form_submit;
+    }
+  });
+  </script>
+
+</body>
+</html>
